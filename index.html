@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff"><title>DENSITY 53B</title>
+<style>
+:root{--ink:#172536;--muted:#687789;--line:#e4eaf0;--blue:#174b78;--bg:#f6f8fb;--soft:#eef4f9}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:#fff;border-bottom:1px solid var(--line)}.top{max-width:1000px;margin:auto;padding:16px 20px;display:flex;justify-content:space-between;align-items:center}
+.brand{display:flex;gap:11px;align-items:center}.logo{background:var(--blue);color:#fff;border-radius:12px;padding:9px 10px;font-weight:850}h1{font-size:18px;margin:0;letter-spacing:.04em}.sub{font-size:10px;color:var(--muted);letter-spacing:.1em}
+main{max-width:1000px;margin:30px auto;padding:0 18px 45px}.intro{margin-bottom:20px}.intro h2{font-size:26px;margin:0 0 4px}.intro p{margin:0;color:var(--muted)}
+.layout{display:grid;grid-template-columns:1.2fr .8fr;gap:18px;align-items:start}.card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:22px;box-shadow:0 8px 25px #18344c0a}
+h3{font-size:16px;margin:0 0 4px}.hint,.muted{color:var(--muted);font-size:13px}.tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--soft);padding:4px;border-radius:11px;margin:18px 0;gap:4px}
+button{font:inherit;cursor:pointer}.tab,.secondary{border:0;border-radius:9px;padding:10px;background:transparent;color:var(--muted);font-weight:700}.tab.active{background:#fff;color:var(--blue);box-shadow:0 2px 8px #152b4214}
+label{display:block;font-weight:700;font-size:13px;margin:14px 0 6px}input{width:100%;padding:13px;border:1px solid #ccd7e2;border-radius:10px;font:inherit;color:var(--ink)}input:focus{outline:2px solid #b8d5ee;border-color:var(--blue)}
+.primary{width:100%;margin-top:18px;padding:13px;border:0;border-radius:10px;background:var(--blue);color:#fff;font-weight:750}
+.result{display:none;margin-top:17px;padding:17px;border-radius:12px;background:#f0f6fb;border:1px solid #dbe8f3}.result.show{display:block}.value{font-size:34px;font-weight:850;color:var(--blue);margin:3px 0}
+.notice{margin-top:16px;padding:12px;border-radius:10px;background:#fff8e9;color:#795b22;font-size:12px}
+.stat{padding:12px 0;border-bottom:1px solid var(--line)}.stat:last-child{border:0}.stat b{display:block;font-size:20px;color:var(--blue)}
+#language{border:1px solid var(--line);background:#fff;color:var(--blue);border-radius:9px;padding:8px 12px}
+footer{max-width:1000px;margin:auto;padding:0 18px 25px;color:var(--muted);font-size:12px}
+@media(max-width:720px){.layout{grid-template-columns:1fr}main{margin-top:20px}.card{padding:17px}.intro h2{font-size:22px}}
+</style></head><body>
+<header><div class="top"><div class="brand"><div class="logo">53B</div><div><h1>DENSITY 53B</h1><div class="sub" data-i="sub">CÔNG CỤ HIỆU CHỈNH TỶ TRỌNG DẦU</div></div></div><button id="language">EN</button></div></header>
+<main><section class="intro"><h2 data-i="title">Tra cứu tỷ trọng</h2><p data-i="intro">Tra cứu theo dữ liệu Table 53B gốc.</p></section>
+<div class="layout"><section class="card"><h3 data-i="lookup">Thông tin tra cứu</h3><p class="hint" data-i="choose">Chọn chiều tra cứu theo thông số đang có.</p>
+<div class="tabs"><button class="tab active" id="forward" data-i="forward">Tra thuận</button><button class="tab" id="reverse" data-i="reverse">Tra ngược</button></div>
+<label id="densityLabel">1. Tỷ trọng quan sát (Observed Density)</label><input id="density" inputmode="decimal" value="789.0" placeholder="789.0">
+<label data-i="tempLabel">2. Nhiệt độ quan sát (°C)</label><input id="temp" inputmode="decimal" value="25.00" placeholder="25.00">
+<button class="primary" id="search" data-i="search">Tra cứu Table 53B</button>
+<div class="result" id="result"><small id="resultLabel"></small><div class="value" id="value"></div><div class="muted" id="detail"></div></div>
+<div class="notice" id="notice">Dữ liệu OCR đang được đối chiếu với bản gốc. Chưa bật tính toán nghiệp vụ khi dữ liệu chưa được xác minh đầy đủ.</div>
+</section><aside class="card"><h3 data-i="dataTitle">Phạm vi bảng gốc</h3><div class="stat"><span class="muted">Observed Density</span><b>773.0 – 813.0</b><span class="muted">Bước 2.0</span></div><div class="stat"><span class="muted">Temperature</span><b>19.50 – 34.50°C</b><span class="muted">Bước 0.25°C</span></div><div class="stat"><span class="muted" data-i="source">Nguồn dữ liệu</span><b>Table 53B</b><span class="muted">Generalized Products · Density correction to 15°C</span></div></aside></div></main>
+<footer>DENSITY 53B · Bản phát triển. Luôn đối chiếu dữ liệu số hóa với bản Table 53B gốc trước khi sử dụng nghiệp vụ.</footer>
+<script src="./data/table53b.js"></script><script src="./src/engine.js"></script><script src="./src/app.js"></script></body></html>
